@@ -39,18 +39,19 @@ I am a Software Engineer and Agentic Systems Architect with **9.4+ years of dist
 
 > *I treat open-source engineering exactly like enterprise production software: analyzing large foreign codebases, resolving root-cause bugs, writing defensive regression test suites, and collaborating with distributed core maintainers.*
 
-### 1. [Google Gemini CLI](https://github.com/google-gemini/gemini-cli) — Terminal Agent UI Reconciler
-*Google's flagship open-source terminal interface for Gemini models (108,000+ GitHub Stars)*
+### 1. [Google Gemini CLI](https://github.com/google-gemini/gemini-cli) — Terminal Agent UI Diagnostics & Patches
+*Google's flagship open-source terminal interface for Gemini models (108,000+ GitHub Stars) — Root-Cause Bug Fix Patches & Defensive Architecture*
 
 - **Problem / Incident**: Diagnosed the root cause of a critical high-priority (P1) session-crashing infinite recursion bug (`RangeError: Maximum call stack size exceeded`) that crashed the Gemini CLI terminal agent during active streaming responses.
 - **Engineering Solution**: 
   - Investigated the Ink/React terminal reconciliation cycle and discovered a cyclic re-registration cascade between `ScrollProvider` and child `Scrollable` components triggered by unmemoized registration objects.
-  - Re-architected the `ScrollProvider` subscriber registry from React `useState` to a mutable `useRef`, completely decoupling subscription state from the render lifecycle and eliminating cascading $O(N)$ tree re-renders.
+  - Re-architected the `ScrollProvider` subscriber registry from React `useState` to a mutable `useRef`, completely decoupling subscription state from the render lifecycle and eliminating cascading $O(N)$ tree re-renders during active LLM token streaming.
   - Stabilized scroll state dependency callbacks using size references (`sizeRef`) to isolate dynamic terminal layout shifts from token streaming events.
-- **Testing & Verification**: Authored automated regression test suites in `ScrollProvider.test.tsx` (*"Infinite Loop Prevention"*), ensuring deterministic terminal stability under rapid mounting/unmounting cycles. Engaged with core maintainers on root-cause defensive design.
+  - Documented architectural trade-offs against parallel `ResizeObserver` layout workarounds, demonstrating how decoupling the provider defensively hardens the CLI against unstable child components (Issue #22409).
+- **Testing & Verification**: Authored automated regression test suites in `ScrollProvider.test.tsx` (*"Infinite Loop Prevention"*), ensuring deterministic terminal stability under rapid mounting/unmounting cycles. Submitted upstream bug-fix patches and engaged with core maintainers on defensive architecture.
 - **Evidence & Code**:
-  - **Root Cause Report**: [Issue #22409](https://github.com/google-gemini/gemini-cli/issues/22409) (*CLI Crash with "Maximum update depth exceeded"*)
-  - **Upstream Pull Requests**: [PR #22334](https://github.com/google-gemini/gemini-cli/pull/22334) & [PR #22505](https://github.com/google-gemini/gemini-cli/pull/22505) (*Fix/scroll overflow v2*)
+  - **Root Cause Report & Analysis**: [Issue #22409](https://github.com/google-gemini/gemini-cli/issues/22409) (*CLI Crash with "Maximum update depth exceeded" & Defensive Architecture Trade-offs*)
+  - **Submitted Upstream Pull Requests**: [PR #22334](https://github.com/google-gemini/gemini-cli/pull/22334) & [PR #22505](https://github.com/google-gemini/gemini-cli/pull/22505) (*Fix/scroll overflow v2 — ScrollProvider state decoupling & regression test suites*)
 - **Core Tech**: `TypeScript`, `React / Ink CLI Architecture`, `React Reconciler`, `Concurrency`, `Async Token Streaming UX`.
 
 ---
