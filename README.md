@@ -86,12 +86,6 @@ I am a Software Engineer and Agentic Systems Architect with **9.4+ years of dist
 
 ---
 
-## Developer Frameworks & Architecture Standards
-
-- **[AI-Rules](https://github.com/Aniket1995/AI-Rules)**: Production engineering framework establishing context-window preservation, modularity constraints (`<500 LOC`), and deterministic two-tier planning workflows (`@PLANNING`, `@TASK`) for autonomous AI coding agents.
-
----
-
 ## Technical Competencies Matrix
 
 | Domain | Core Technologies & Architecture Patterns |
